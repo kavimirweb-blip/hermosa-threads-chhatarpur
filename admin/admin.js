@@ -33,9 +33,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeP
 /* ---------- charts ---------- */
 function barChart(vals,labels,fmt=money,h=220){const w=640,pl=52,pb=26,pt=10,max=Math.max(1,...vals)*1.1,bw=(w-pl)/vals.length;const g=4;
  const ticks=[0,.25,.5,.75,1].map(t=>{const y=pt+(h-pb-pt)*(1-t);return `<line x1="${pl}" x2="${w}" y1="${y}" y2="${y}" stroke="#eee8df"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${t?short(max*t/1.1):'0'}</text>`}).join('');
- const bars=vals.map((v,i)=>{const bh=(h-pb-pt)*v/max,x=pl+i*bw+g/2,y=h-pb-bh;return `<rect x="${x}" y="${y}" width="${Math.max(2,bw-g)}" height="${bh}" rx="2" fill="${v?'#6b1626':'#eee8df'}" opacity="${v?.9:1}"><title>${labels[i]}: ${fmt(v)}</title></rect>`}).join('');
+ const bars=vals.map((v,i)=>{const bh=(h-pb-pt)*v/max,x=pl+i*bw+g/2,y=h-pb-bh;return `<rect x="${x}" y="${y}" width="${Math.max(2,bw-g)}" height="${bh}" class="${v?'':'z'}"><title>${labels[i]}: ${fmt(v)}</title></rect>`}).join('');
  const step=Math.ceil(vals.length/8),lab=labels.map((l,i)=>i%step===0?`<text x="${pl+i*bw+bw/2}" y="${h-6}" text-anchor="middle">${l}</text>`:'').join('');
- return `<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Chart">${ticks}${bars}${lab}</svg>`}
+ return `<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Chart"><defs><linearGradient id="bargrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a2a3d"/><stop offset="1" stop-color="#4a0f19"/></linearGradient></defs>${ticks}${bars}${lab}</svg>`}
 const short=n=>n>=1e5?(n/1e5).toFixed(n>=1e6?0:1).replace('.0','')+'L':n>=1e3?Math.round(n/1e3)+'k':Math.round(n);
 function donut(items){const tot=sum(items,i=>i.v)||1,r=52,c=2*Math.PI*r;let off=0;const col=['#6b1626','#b08a48','#2a4f7a','#2c6b43','#8f2437','#b9a99a'];
  const arcs=items.map((it,i)=>{const len=c*it.v/tot,s=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${col[i%col.length]}" stroke-width="22" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${it.l}: ${it.v}</title></circle>`;off+=len;return s}).join('');
