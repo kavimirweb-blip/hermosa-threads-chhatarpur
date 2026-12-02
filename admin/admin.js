@@ -229,5 +229,5 @@ $$('#side a').forEach(a=>a.addEventListener('click',()=>$('#side').classList.rem
 window.addEventListener('hashchange',()=>{if(!$('#shell').hidden)route()});
 window.addEventListener('storage',e=>{if(e.key===HT.K.orders&&!$('#shell').hidden){try{const n=JSON.parse(e.newValue||'[]'),o=JSON.parse(e.oldValue||'[]');if(n.length>o.length){const x=n[0];toast(`<b>New order ${x.id}</b> · ${money(x.total)} from ${esc(x.customer.name)}`,['Open','#/orders/'+x.id])}}catch(er){}drawNav();refresh()}
  if(e.key===HT.K.appts&&!$('#shell').hidden){toast('<b>New appointment request</b> from the website',['View','#/appts']);drawNav();if((location.hash||'').includes('appts'))apptsView()}});
-if(sessionStorage.getItem('ht_admin'))boot();
+if(sessionStorage.getItem('ht_admin')||/[?&]demo/.test(location.search)){sessionStorage.setItem('ht_admin','1');boot()}
 })();

@@ -225,5 +225,5 @@ let dip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(
 $('#installBtn').onclick=()=>{if(dip){dip.prompt();dip=null}};
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 drawTabs();route();
-setTimeout(()=>{$('#splash').classList.add('out');if(!HT.read('ht2_app_onb',0)&&!location.hash.includes('skip'))onboard()},still?200:1700);
+setTimeout(()=>{$('#splash').classList.add('out');if(!HT.read('ht2_app_onb',0)&&!location.hash.includes('skip')&&!/[?&]skip/.test(location.search))onboard()},still?200:1700);
 })();
